@@ -29,7 +29,7 @@ Customer-ready roadmap views and release timelines.
 
 1. Call `get_roadmap_complete` for the relevant product
 2. Search bars for the feature name
-3. Report the end_date as the expected availability
+3. Report the bar's ends_on date as the expected availability
 
 ### "What did you recently release?"
 

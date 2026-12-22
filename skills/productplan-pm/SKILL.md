@@ -24,7 +24,7 @@ ProductPlan tools require IDs. Always list first, then drill down:
 ```
 list_roadmaps → roadmap_id → get_roadmap_bars → bar_id → get_bar
 list_objectives → objective_id → get_objective → key_result data
-list_ideas → idea_id → get_idea → customer/tag data
+list_ideas → idea_id → get_idea → idea details
 ```
 
 ## Roadmap Management
@@ -43,12 +43,12 @@ list_ideas → idea_id → get_idea → customer/tag data
 3. Call `manage_bar` with:
    - action="create"
    - roadmap_id, lane_id
-   - name, start_date, end_date (YYYY-MM-DD)
+   - name, starts_on, ends_on (YYYY-MM-DD)
 
 ### Reschedule a feature
 
 1. Get bar_id from `get_roadmap_bars`
-2. Call `manage_bar` with action="update", bar_id, new start_date and end_date
+2. Call `manage_bar` with action="update", bar_id, new starts_on and ends_on
 
 ### Move feature to different lane
 
@@ -112,7 +112,7 @@ Call `manage_objective` with action="create", name, description, time_frame (e.g
 
 ### Add key result to objective
 
-Call `manage_key_result` with action="create", objective_id, name, start_value, target_value
+Call `manage_key_result` with action="create", objective_id, name, target_value (optional current_value)
 
 ### Update key result progress
 

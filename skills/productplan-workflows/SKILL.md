@@ -35,7 +35,7 @@ ProductPlan tools follow a consistent pattern: list first, then drill down.
 ```
 list_roadmaps → roadmap_id → get_roadmap_bars → bar_id → get_bar
 list_objectives → objective_id → get_objective → key_result data
-list_ideas → idea_id → get_idea → customer/tag data
+list_ideas → idea_id → get_idea → idea details
 ```
 
 Always start with a list tool to get IDs before calling detail tools.
@@ -52,7 +52,7 @@ Always start with a list tool to get IDs before calling detail tools.
 
 1. Get roadmap_id from `list_roadmaps`
 2. Get lane_id from `get_roadmap_lanes` (pick the right category)
-3. Call `manage_bar` with action="create", roadmap_id, lane_id, name, start_date, end_date
+3. Call `manage_bar` with action="create", roadmap_id, lane_id, name, starts_on, ends_on (YYYY-MM-DD)
 
 ### Move a feature to a different lane
 
@@ -67,7 +67,7 @@ Always start with a list tool to get IDs before calling detail tools.
 
 ### Add a milestone
 
-Call `manage_milestone` with action="create", roadmap_id, name, date (YYYY-MM-DD format)
+Call `manage_milestone` with action="create", roadmap_id, title, date (YYYY-MM-DD format)
 
 ## OKR Workflows
 
