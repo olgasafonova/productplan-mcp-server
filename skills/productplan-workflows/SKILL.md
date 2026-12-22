@@ -125,7 +125,7 @@ Call `list_all_tags` to see the tags in use. Adding a tag to an idea is not poss
 
 ### Recovery steps
 
-1. On any error, call `check_status` to verify authentication
+1. On an authentication or permission error, call `check_status`. Other errors state their own next step
 2. If authentication fails, the API token needs to be reconfigured
 3. For "not found" errors, IDs may have changed; re-fetch from list tools
 
@@ -135,7 +135,6 @@ Call `list_all_tags` to see the tags in use. Adding a tag to an idea is not poss
 
 - Use `get_roadmap_complete` instead of multiple calls; it fetches in parallel
 - Use `health_check` with deep=true to verify API connectivity
-- Use `check_status` to verify authentication before complex operations
 
 ### Action-based tools
 

@@ -189,7 +189,7 @@ Call `get_bar_children` with bar_id to see nested features
 
 ### Recovery steps
 
-1. On error, call `check_status` to verify authentication
+1. On an authentication or permission error, call `check_status`. Other errors state their own next step
 2. If auth fails, reconfigure API token
 3. For "not found" errors, re-fetch IDs from list tools
 
