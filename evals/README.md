@@ -86,18 +86,18 @@ Your selector should:
 
 | Category | Tests | Description |
 |----------|-------|-------------|
-| Roadmaps | 8 | Roadmap listing and details |
-| Bars | 15 | Bar CRUD, children, comments, connections, links |
-| Lanes | 3 | Lane listing and management |
-| Milestones | 3 | Milestone listing and management |
-| Objectives | 9 | OKR objectives and key results |
-| Ideas | 10 | Ideas, customers, tags |
+| Roadmaps | 7 | Roadmap listing and details |
+| Bars | 18 | Bar CRUD, children, comments, connections, links |
+| Lanes | 4 | Lane listing and management |
+| Milestones | 2 | Milestone listing and management |
+| Objectives | 8 | OKR objectives and key results |
+| Ideas | 9 | Ideas, customers, tags |
 | Opportunities | 4 | Opportunity pipeline |
-| Launches | 3 | Product launches |
-| Status | 2 | API status check |
+| Launches | 4 | Product launches |
+| Status | 6 | API status check |
 | Create | 14 | Creating various entities |
-| Update | 8 | Updating entities |
-| Delete | 5 | Deleting entities |
+| Update | 10 | Updating entities |
+| Delete | 2 | Deleting entities |
 
 ## Adding New Tests
 
