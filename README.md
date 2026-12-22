@@ -662,7 +662,7 @@ Example:
 {"tool": "list_roadmaps", "arguments": {}}
 {"tool": "manage_bar", "arguments": {"action": "create", "roadmap_id": "123", "lane": "Backend", "name": "New feature", "legend": "Committed"}}
 {"tool": "bulk_update_bars", "arguments": {"set": {"legend": "Committed"}, "items": [{"bar_id": "901"}, {"bar_id": "902"}], "dry_run": true}}
-{"tool": "manage_idea", "arguments": {"action": "create", "name": "Mobile app improvements"}}
+{"tool": "manage_idea", "arguments": {"action": "create", "title": "Mobile app improvements"}}
 ```
 
 </details>
