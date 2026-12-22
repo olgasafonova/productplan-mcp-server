@@ -200,14 +200,14 @@ Call `get_bar_children` with bar_id to see nested features
 - Show features in tables: Name, Lane, Start Date, End Date, Status
 - Display OKR progress as percentages
 - Format dates as human-readable (March 15, 2025)
-- Summarize lists over 10 items
+- Summarize long lists and offer to filter
 - Include bar_id when referencing features for follow-up actions
 
 ### DON'T
 
 - Output raw JSON to users
 - Show IDs without context
-- List more than 10 items without offering to filter
+- Dump a long list without offering to filter
 - Mix YYYY-MM-DD and human-readable dates in same response
 
 ## Tool Reference

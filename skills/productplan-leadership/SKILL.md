@@ -138,7 +138,7 @@ Focus on read operations for strategic views:
 - Use tables for cross-roadmap comparisons
 - Highlight items needing attention (at-risk, delayed)
 - Format dates as human-readable (Q1 2025, March 2025)
-- Limit initial output to top 5-10 items; offer to expand
+- Open with the few items that need attention; offer to expand
 
 ### DON'T
 

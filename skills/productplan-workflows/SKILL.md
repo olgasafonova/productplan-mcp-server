@@ -166,7 +166,7 @@ All dates use YYYY-MM-DD format: "2025-03-15"
 
 - Output raw JSON responses to users
 - Show internal IDs without context
-- List more than 10 items without summarizing
+- Dump a long list when a summary answers the question; offer the full list instead
 - Mix date formats in the same response
 
 ## Tool Quick Reference
