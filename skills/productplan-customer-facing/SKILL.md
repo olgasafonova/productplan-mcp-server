@@ -7,7 +7,6 @@ compatibility: Requires productplan-mcp-server installed and PRODUCTPLAN_API_TOK
 metadata:
   author: olgasafonova
   mcp-server: productplan-mcp-server
-  mcp-protocol: "2024-11-05"
   mcp-transport: stdio
   homepage: https://github.com/olgasafonova/productplan-mcp-server
   persona: sales-customer-success
