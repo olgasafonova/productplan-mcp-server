@@ -6,8 +6,8 @@ Import @README.md
 ```bash
 make check              # Lint + tests
 go test ./...           # Run tests
-go build .              # Build binary
-npm run test:mcp        # MCP integration tests
+make build              # Build binary (go build ./cmd/productplan)
+make check-api          # Integration test against the live API (skips without PRODUCTPLAN_API_TOKEN)
 ```
 
 ## Project Notes
