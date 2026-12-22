@@ -102,7 +102,7 @@ Call `manage_milestone` with action="create", roadmap_id, title, date
 
 ### Review quarterly objectives
 
-1. Call `list_objectives` to see all objectives with progress percentages
+1. Call `list_objectives` to see all objectives with risk_status, start and end dates, and key result count
 2. For details, call `get_objective` with objective_id
 
 ### Create new objective
@@ -126,7 +126,7 @@ Features can be linked to key results in the ProductPlan UI to show OKR alignmen
 
 ### Triage incoming ideas
 
-1. Call `list_ideas` to see all ideas with vote counts and status
+1. Call `list_ideas` to see all ideas with name, channel and linked opportunity count
 2. For promising ideas, call `get_idea` for full details
 3. Call `list_all_customers` to see the customers on the account (the API has no per-idea customer list)
 

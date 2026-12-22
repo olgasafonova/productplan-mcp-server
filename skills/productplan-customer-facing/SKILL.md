@@ -88,7 +88,7 @@ Call `get_launch` with launch_id for:
 
 1. Call `list_ideas`
 2. Search for the customer's request
-3. If found, share current status and vote count
+3. If found, call `get_idea` for its details and share what it returns. The list itself carries only name, channel and linked opportunity count
 
 ### Log customer request
 
@@ -144,7 +144,7 @@ For specific customer questions:
 
 ### Customer Voice
 - `list_ideas` - check for existing requests
-- `get_idea` - idea details and votes
+- `get_idea` - idea details
 - `manage_idea` - log new request (action="create")
 - `list_all_customers` - customers already on the account
 

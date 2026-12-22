@@ -72,7 +72,7 @@ Call `manage_milestone` with action="create", roadmap_id, title, date (YYYY-MM-D
 
 ### Review OKR progress
 
-1. Call `list_objectives` to see all objectives with progress percentages
+1. Call `list_objectives` to see all objectives with risk_status, start and end dates, and key result count
 2. For details, call `get_objective` with objective_id to see key results
 
 ### Create a new objective
@@ -88,7 +88,7 @@ Call `manage_objective` with action="create", name, description, time_frame (e.g
 
 ### Triage customer feedback
 
-1. Call `list_ideas` to see all ideas with vote counts and status
+1. Call `list_ideas` to see all ideas with name, channel and linked opportunity count
 2. For promising ideas, call `get_idea` for full details
 3. Call `list_all_customers` to see the customers on the account (the API has no per-idea customer list)
 
