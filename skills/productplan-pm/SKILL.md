@@ -7,7 +7,6 @@ compatibility: Requires productplan-mcp-server installed and PRODUCTPLAN_API_TOK
 metadata:
   author: olgasafonova
   mcp-server: productplan-mcp-server
-  mcp-protocol: "2024-11-05"
   mcp-transport: stdio
   homepage: https://github.com/olgasafonova/productplan-mcp-server
   persona: product-manager
@@ -24,7 +23,7 @@ ProductPlan tools require IDs. Always list first, then drill down:
 ```
 list_roadmaps → roadmap_id → get_roadmap_bars → bar_id → get_bar
 list_objectives → objective_id → get_objective → key_result data
-list_ideas → idea_id → get_idea → customer/tag data
+list_ideas → idea_id → get_idea → idea details
 ```
 
 ## Roadmap Management
@@ -43,12 +42,12 @@ list_ideas → idea_id → get_idea → customer/tag data
 3. Call `manage_bar` with:
    - action="create"
    - roadmap_id, lane_id
-   - name, start_date, end_date (YYYY-MM-DD)
+   - name, starts_on, ends_on (YYYY-MM-DD)
 
 ### Reschedule a feature
 
 1. Get bar_id from `get_roadmap_bars`
-2. Call `manage_bar` with action="update", bar_id, new start_date and end_date
+2. Call `manage_bar` with action="update", bar_id, new starts_on and ends_on
 
 ### Move feature to different lane
 
@@ -103,7 +102,7 @@ Call `manage_milestone` with action="create", roadmap_id, title, date
 
 ### Review quarterly objectives
 
-1. Call `list_objectives` to see all objectives with progress percentages
+1. Call `list_objectives` to see all objectives with risk_status, start and end dates, and key result count
 2. For details, call `get_objective` with objective_id
 
 ### Create new objective
@@ -112,7 +111,7 @@ Call `manage_objective` with action="create", name, description, time_frame (e.g
 
 ### Add key result to objective
 
-Call `manage_key_result` with action="create", objective_id, name, start_value, target_value
+Call `manage_key_result` with action="create", objective_id, name, target_value (optional current_value)
 
 ### Update key result progress
 
@@ -127,7 +126,7 @@ Features can be linked to key results in the ProductPlan UI to show OKR alignmen
 
 ### Triage incoming ideas
 
-1. Call `list_ideas` to see all ideas with vote counts and status
+1. Call `list_ideas` to see all ideas with name, channel and linked opportunity count
 2. For promising ideas, call `get_idea` for full details
 3. Call `list_all_customers` to see the customers on the account (the API has no per-idea customer list)
 
@@ -190,7 +189,7 @@ Call `get_bar_children` with bar_id to see nested features
 
 ### Recovery steps
 
-1. On error, call `check_status` to verify authentication
+1. On an authentication or permission error, call `check_status`. Other errors state their own next step
 2. If auth fails, reconfigure API token
 3. For "not found" errors, re-fetch IDs from list tools
 
@@ -201,14 +200,14 @@ Call `get_bar_children` with bar_id to see nested features
 - Show features in tables: Name, Lane, Start Date, End Date, Status
 - Display OKR progress as percentages
 - Format dates as human-readable (March 15, 2025)
-- Summarize lists over 10 items
+- Summarize long lists and offer to filter
 - Include bar_id when referencing features for follow-up actions
 
 ### DON'T
 
 - Output raw JSON to users
 - Show IDs without context
-- List more than 10 items without offering to filter
+- Dump a long list without offering to filter
 - Mix YYYY-MM-DD and human-readable dates in same response
 
 ## Tool Reference

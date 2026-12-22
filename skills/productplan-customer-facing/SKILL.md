@@ -7,7 +7,6 @@ compatibility: Requires productplan-mcp-server installed and PRODUCTPLAN_API_TOK
 metadata:
   author: olgasafonova
   mcp-server: productplan-mcp-server
-  mcp-protocol: "2024-11-05"
   mcp-transport: stdio
   homepage: https://github.com/olgasafonova/productplan-mcp-server
   persona: sales-customer-success
@@ -29,7 +28,7 @@ Customer-ready roadmap views and release timelines.
 
 1. Call `get_roadmap_complete` for the relevant product
 2. Search bars for the feature name
-3. Report the end_date as the expected availability
+3. Report the bar's ends_on date as the expected availability
 
 ### "What did you recently release?"
 
@@ -89,7 +88,7 @@ Call `get_launch` with launch_id for:
 
 1. Call `list_ideas`
 2. Search for the customer's request
-3. If found, share current status and vote count
+3. If found, call `get_idea` for its details and share what it returns. The list itself carries only name, channel and linked opportunity count
 
 ### Log customer request
 
@@ -145,7 +144,7 @@ For specific customer questions:
 
 ### Customer Voice
 - `list_ideas` - check for existing requests
-- `get_idea` - idea details and votes
+- `get_idea` - idea details
 - `manage_idea` - log new request (action="create")
 - `list_all_customers` - customers already on the account
 

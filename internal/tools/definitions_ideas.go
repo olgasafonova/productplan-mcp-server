@@ -140,7 +140,7 @@ func ideaManageTools() []mcp.Tool {
 USE WHEN: "Add idea", "Update idea status"
 Actions: create (title), update (idea_id)
 Returns the created/updated idea object.
-FAILS WHEN: create without title, update without idea_id. Note: delete is not available via the ProductPlan API; archive ideas by updating status instead.`,
+FAILS WHEN: create without title, update without idea_id. Note: delete is not available via the ProductPlan API.`,
 			InputSchema: mcp.InputSchema{
 				Type: "object",
 				Properties: map[string]mcp.Property{
@@ -160,7 +160,7 @@ FAILS WHEN: create without title, update without idea_id. Note: delete is not av
 USE WHEN: "Create opportunity", "Update problem"
 Actions: create (problem_statement), update (opportunity_id)
 Returns the created/updated opportunity object.
-FAILS WHEN: create without problem_statement, update without opportunity_id (get IDs from list_opportunities). Note: delete is not available via the ProductPlan API; archive opportunities by updating workflow_status instead.`,
+FAILS WHEN: create without problem_statement, update without opportunity_id (get IDs from list_opportunities). Note: delete is not available via the ProductPlan API.`,
 			InputSchema: mcp.InputSchema{
 				Type: "object",
 				Properties: map[string]mcp.Property{

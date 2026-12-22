@@ -7,7 +7,6 @@ compatibility: Requires productplan-mcp-server installed and PRODUCTPLAN_API_TOK
 metadata:
   author: olgasafonova
   mcp-server: productplan-mcp-server
-  mcp-protocol: "2024-11-05"
   mcp-transport: stdio
   homepage: https://github.com/olgasafonova/productplan-mcp-server
   persona: product-leadership
@@ -21,7 +20,7 @@ Strategic views and portfolio insights for product leaders.
 
 ### See all roadmaps
 
-Call `list_roadmaps` to get a snapshot of all product roadmaps with their status.
+Call `list_roadmaps` to get all product roadmaps with name and last-updated date.
 
 ### Compare roadmap progress
 
@@ -40,8 +39,8 @@ For each roadmap of interest:
 ### Organization-wide OKR health
 
 1. Call `list_objectives` to see all objectives
-2. Review progress percentages across objectives
-3. Identify objectives below target (< 70% progress if mid-quarter)
+2. Review risk_status across objectives
+3. For objectives marked at risk, call `list_key_results` to compare current_value with target_value
 
 ### Drill into struggling objectives
 
@@ -73,7 +72,7 @@ Request pattern:
 ### Idea backlog insights
 
 1. Call `list_ideas` to see pending ideas
-2. Sort by vote count to see customer demand
+2. The list has no vote count. Pass sort="opportunities_count desc" to see which ideas are linked to the most opportunities
 3. Identify high-value ideas not yet scheduled
 
 ## Common Leadership Questions
@@ -83,7 +82,7 @@ Request pattern:
 | "What's shipping this quarter?" | `list_launches` filtered by date |
 | "How are our OKRs tracking?" | `list_objectives` → summarize progress |
 | "Show me the product portfolio" | `list_roadmaps` → brief for each |
-| "What are customers asking for?" | `list_ideas` sorted by votes |
+| "What are customers asking for?" | `list_ideas`, then `get_idea` on the candidates |
 | "Which teams are on track?" | Cross-reference roadmaps with OKRs |
 
 ## Reading Tool Reference
@@ -95,7 +94,7 @@ Focus on read operations for strategic views:
 - `get_roadmap_complete` - full roadmap data in one call
 
 ### OKR Health
-- `list_objectives` - all objectives with progress
+- `list_objectives` - all objectives with risk_status and key result count
 - `get_objective` - key result details for one objective
 
 ### Pipeline Insights
@@ -103,7 +102,7 @@ Focus on read operations for strategic views:
 - `get_roadmap_milestones` - key dates
 
 ### Customer Voice
-- `list_ideas` - idea backlog with vote counts
+- `list_ideas` - idea backlog with name, channel and linked opportunity count
 - `list_opportunities` - validated problems
 
 ### Launch Readiness
@@ -139,7 +138,7 @@ Focus on read operations for strategic views:
 - Use tables for cross-roadmap comparisons
 - Highlight items needing attention (at-risk, delayed)
 - Format dates as human-readable (Q1 2025, March 2025)
-- Limit initial output to top 5-10 items; offer to expand
+- Open with the few items that need attention; offer to expand
 
 ### DON'T
 

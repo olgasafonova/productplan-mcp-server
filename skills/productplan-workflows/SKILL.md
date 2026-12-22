@@ -7,7 +7,6 @@ compatibility: Requires productplan-mcp-server installed and PRODUCTPLAN_API_TOK
 metadata:
   author: olgasafonova
   mcp-server: productplan-mcp-server
-  mcp-protocol: "2024-11-05"
   mcp-transport: stdio
   homepage: https://github.com/olgasafonova/productplan-mcp-server
 ---
@@ -35,7 +34,7 @@ ProductPlan tools follow a consistent pattern: list first, then drill down.
 ```
 list_roadmaps → roadmap_id → get_roadmap_bars → bar_id → get_bar
 list_objectives → objective_id → get_objective → key_result data
-list_ideas → idea_id → get_idea → customer/tag data
+list_ideas → idea_id → get_idea → idea details
 ```
 
 Always start with a list tool to get IDs before calling detail tools.
@@ -52,7 +51,7 @@ Always start with a list tool to get IDs before calling detail tools.
 
 1. Get roadmap_id from `list_roadmaps`
 2. Get lane_id from `get_roadmap_lanes` (pick the right category)
-3. Call `manage_bar` with action="create", roadmap_id, lane_id, name, start_date, end_date
+3. Call `manage_bar` with action="create", roadmap_id, lane_id, name, starts_on, ends_on (YYYY-MM-DD)
 
 ### Move a feature to a different lane
 
@@ -67,13 +66,13 @@ Always start with a list tool to get IDs before calling detail tools.
 
 ### Add a milestone
 
-Call `manage_milestone` with action="create", roadmap_id, name, date (YYYY-MM-DD format)
+Call `manage_milestone` with action="create", roadmap_id, title, date (YYYY-MM-DD format)
 
 ## OKR Workflows
 
 ### Review OKR progress
 
-1. Call `list_objectives` to see all objectives with progress percentages
+1. Call `list_objectives` to see all objectives with risk_status, start and end dates, and key result count
 2. For details, call `get_objective` with objective_id to see key results
 
 ### Create a new objective
@@ -89,7 +88,7 @@ Call `manage_objective` with action="create", name, description, time_frame (e.g
 
 ### Triage customer feedback
 
-1. Call `list_ideas` to see all ideas with vote counts and status
+1. Call `list_ideas` to see all ideas with name, channel and linked opportunity count
 2. For promising ideas, call `get_idea` for full details
 3. Call `list_all_customers` to see the customers on the account (the API has no per-idea customer list)
 
@@ -126,7 +125,7 @@ Call `list_all_tags` to see the tags in use. Adding a tag to an idea is not poss
 
 ### Recovery steps
 
-1. On any error, call `check_status` to verify authentication
+1. On an authentication or permission error, call `check_status`. Other errors state their own next step
 2. If authentication fails, the API token needs to be reconfigured
 3. For "not found" errors, IDs may have changed; re-fetch from list tools
 
@@ -136,7 +135,6 @@ Call `list_all_tags` to see the tags in use. Adding a tag to an idea is not poss
 
 - Use `get_roadmap_complete` instead of multiple calls; it fetches in parallel
 - Use `health_check` with deep=true to verify API connectivity
-- Use `check_status` to verify authentication before complex operations
 
 ### Action-based tools
 
@@ -168,7 +166,7 @@ All dates use YYYY-MM-DD format: "2025-03-15"
 
 - Output raw JSON responses to users
 - Show internal IDs without context
-- List more than 10 items without summarizing
+- Dump a long list when a summary answers the question; offer the full list instead
 - Mix date formats in the same response
 
 ## Tool Quick Reference
