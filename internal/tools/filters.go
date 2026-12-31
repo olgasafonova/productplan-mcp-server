@@ -243,7 +243,8 @@ func (spec listFilterSpec) parseSort(raw any) (string, error) {
 		return "", err
 	}
 	parts := strings.Fields(s)
-	field, dir := "", "asc"
+	var field string
+	dir := "asc"
 	switch len(parts) {
 	case 1:
 		field = parts[0]

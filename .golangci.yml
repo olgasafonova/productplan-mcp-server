@@ -7,15 +7,27 @@ run:
 linters:
   default: none
   enable:
+    - bodyclose
+    - dupl
     - errcheck
+    - gocognit
     - gosec
     - govet
     - ineffassign
+    - perfsprint
+    - revive
     - staticcheck
+    - unconvert
+    - unparam
     - unused
+    - wastedassign
   settings:
+    dupl:
+      threshold: 150
     errcheck:
       check-type-assertions: true
+    gocognit:
+      min-complexity: 15
     gosec:
       excludes:
         - G104  # Covered by errcheck
@@ -26,6 +38,19 @@ linters:
       enable-all: true
       disable:
         - fieldalignment
+    perfsprint:  # Only text built with += in a loop
+      integer-format: false
+      error-format: false
+      string-format: false
+      bool-format: false
+      hex-format: false
+      concat-loop: true
+    revive:  # Only the control-flow rules
+      rules:
+        - name: early-return
+        - name: indent-error-flow
+        - name: superfluous-else
+        - name: unnecessary-stmt
     staticcheck:
       checks:
         - "all"
@@ -35,4 +60,14 @@ linters:
     rules:
       - path: _test\.go
         linters:
+          - bodyclose
+          - dupl
           - errcheck
+          - gocognit
+          - perfsprint
+          - unparam
+
+issues:
+  uniq-by-line: false
+  max-issues-per-linter: 0
+  max-same-issues: 0
