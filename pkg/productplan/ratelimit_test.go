@@ -249,9 +249,9 @@ func TestState_Concurrent(t *testing.T) {
 	done := make(chan bool)
 
 	// Multiple goroutines reading state
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		go func() {
-			for j := 0; j < 100; j++ {
+			for range 100 {
 				_ = limiter.State()
 				_ = limiter.RemainingPercent()
 			}
@@ -261,7 +261,7 @@ func TestState_Concurrent(t *testing.T) {
 
 	// One goroutine writing state
 	go func() {
-		for j := 0; j < 100; j++ {
+		for range 100 {
 			resp := &http.Response{Header: make(http.Header)}
 			resp.Header.Set("X-RateLimit-Limit", "100")
 			resp.Header.Set("X-RateLimit-Remaining", "50")
@@ -271,7 +271,7 @@ func TestState_Concurrent(t *testing.T) {
 	}()
 
 	// Wait for all goroutines
-	for i := 0; i < 11; i++ {
+	for range 11 {
 		<-done
 	}
 }

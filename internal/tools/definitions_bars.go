@@ -31,7 +31,7 @@ func barFieldProperties() map[string]mcp.Property {
 		"starts_on":              {Type: "string", Description: "Start date YYYY-MM-DD", Pattern: `^\d{4}-\d{2}-\d{2}$`, Examples: []any{"2025-03-15"}},
 		"ends_on":                {Type: "string", Description: "End date YYYY-MM-DD", Pattern: `^\d{4}-\d{2}-\d{2}$`, Examples: []any{"2025-06-30"}},
 		"description":            {Type: "string", Description: "Description (markdown)"},
-		"percent_done":           {Type: "integer", Description: "Progress 0-100", Minimum: floatPtr(0), Maximum: floatPtr(100)},
+		"percent_done":           {Type: "integer", Description: "Progress 0-100", Minimum: new(float64(0)), Maximum: new(float64(100))},
 		"is_container":           {Type: "boolean", Description: "True to make the bar a container for child bars"},
 		"container_bar_id":       {Type: "string", Description: "Numeric ID of the container bar to nest under. Requires starts_on and ends_on on the bar; cannot be removed once set"},
 		"parked":                 {Type: "boolean", Description: "True parks the bar (off the timeline, kept on the roadmap). Must match the container's when nested"},

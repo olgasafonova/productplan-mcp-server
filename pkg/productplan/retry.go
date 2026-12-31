@@ -47,7 +47,7 @@ type RetryResult struct {
 // Do executes the given function with retries.
 // The function should return (result, error, shouldRetry).
 // If shouldRetry is false, no retry will be attempted regardless of error.
-func (r *Retryer) Do(ctx context.Context, fn func() (interface{}, error, bool)) (interface{}, RetryResult) {
+func (r *Retryer) Do(ctx context.Context, fn func() (any, error, bool)) (any, RetryResult) {
 	result := RetryResult{}
 
 	for attempt := 1; attempt <= r.config.MaxAttempts; attempt++ {
@@ -90,8 +90,8 @@ func (r *Retryer) Do(ctx context.Context, fn func() (interface{}, error, bool)) 
 }
 
 // DoSimple executes with automatic retry detection using APIError.
-func (r *Retryer) DoSimple(ctx context.Context, fn func() (interface{}, error)) (interface{}, RetryResult) {
-	return r.Do(ctx, func() (interface{}, error, bool) {
+func (r *Retryer) DoSimple(ctx context.Context, fn func() (any, error)) (any, RetryResult) {
+	return r.Do(ctx, func() (any, error, bool) {
 		res, err := fn()
 		if err == nil {
 			return res, nil, false

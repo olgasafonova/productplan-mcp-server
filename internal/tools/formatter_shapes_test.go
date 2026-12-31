@@ -21,7 +21,7 @@ func decodeFormatted(t *testing.T, raw json.RawMessage) FormattedResponse {
 func TestFormatList_EnvelopeIsCappedAndSummarised(t *testing.T) {
 	var sb strings.Builder
 	sb.WriteString(`{"results":[`)
-	for i := 0; i < 70; i++ {
+	for i := range 70 {
 		if i > 0 {
 			sb.WriteByte(',')
 		}

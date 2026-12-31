@@ -4,6 +4,7 @@ package tools
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // FormattedResponse wraps API responses with AI-friendly summaries.
@@ -166,11 +167,12 @@ func (v listView) formatProjected(data json.RawMessage) (json.RawMessage, error)
 // respond marshals the list response: the summary sentence with any notes
 // appended, and the data.
 func (v listView) respond(data json.RawMessage, c listCounts, notes []string) (json.RawMessage, error) {
-	summary := v.summary(c)
+	var summary strings.Builder
+	summary.WriteString(v.summary(c))
 	for _, n := range notes {
-		summary += ". " + n
+		summary.WriteString(". " + n)
 	}
-	return json.Marshal(FormattedResponse{Summary: summary, Data: data})
+	return json.Marshal(FormattedResponse{Summary: summary.String(), Data: data})
 }
 
 // formatArray caps a decoded array and builds its summary.

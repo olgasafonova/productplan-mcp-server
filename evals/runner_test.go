@@ -9,7 +9,7 @@ import (
 type MockSelector struct {
 	responses map[string]struct {
 		tool string
-		args map[string]interface{}
+		args map[string]any
 	}
 }
 
@@ -17,19 +17,19 @@ func NewMockSelector() *MockSelector {
 	return &MockSelector{
 		responses: make(map[string]struct {
 			tool string
-			args map[string]interface{}
+			args map[string]any
 		}),
 	}
 }
 
-func (m *MockSelector) SetResponse(prompt, tool string, args map[string]interface{}) {
+func (m *MockSelector) SetResponse(prompt, tool string, args map[string]any) {
 	m.responses[prompt] = struct {
 		tool string
-		args map[string]interface{}
+		args map[string]any
 	}{tool: tool, args: args}
 }
 
-func (m *MockSelector) SelectTool(prompt string) (string, map[string]interface{}, error) {
+func (m *MockSelector) SelectTool(prompt string) (string, map[string]any, error) {
 	if resp, ok := m.responses[prompt]; ok {
 		return resp.tool, resp.args, nil
 	}
@@ -230,7 +230,7 @@ func TestEvaluateArguments(t *testing.T) {
 				ID:     "test-1",
 				Tool:   "manage_bar",
 				Prompt: "Create bar named Test on roadmap 123",
-				ExpectedArgs: map[string]interface{}{
+				ExpectedArgs: map[string]any{
 					"name":       "Test",
 					"roadmap_id": "123",
 				},
@@ -241,7 +241,7 @@ func TestEvaluateArguments(t *testing.T) {
 	}
 
 	selector := NewMockSelector()
-	selector.SetResponse("Create bar named Test on roadmap 123", "manage_bar", map[string]interface{}{
+	selector.SetResponse("Create bar named Test on roadmap 123", "manage_bar", map[string]any{
 		"action":     "create",
 		"roadmap_id": "123",
 		"name":       "Test",
@@ -268,7 +268,7 @@ func TestEvaluateArgumentsWithMissingArg(t *testing.T) {
 				ID:           "test-1",
 				Tool:         "manage_bar",
 				Prompt:       "Create bar",
-				ExpectedArgs: map[string]interface{}{},
+				ExpectedArgs: map[string]any{},
 				RequiredArgs: []string{"action", "roadmap_id"},
 				Category:     "create",
 			},
@@ -276,7 +276,7 @@ func TestEvaluateArgumentsWithMissingArg(t *testing.T) {
 	}
 
 	selector := NewMockSelector()
-	selector.SetResponse("Create bar", "manage_bar", map[string]interface{}{
+	selector.SetResponse("Create bar", "manage_bar", map[string]any{
 		"action": "create",
 		// Missing "roadmap_id"
 	})
@@ -294,8 +294,8 @@ func TestEvaluateArgumentsWithMissingArg(t *testing.T) {
 func TestCompareValues(t *testing.T) {
 	tests := []struct {
 		name     string
-		expected interface{}
-		actual   interface{}
+		expected any
+		actual   any
 		want     bool
 	}{
 		{"equal strings", "hello", "hello", true},
@@ -396,7 +396,7 @@ func TestExportMetricsJSON(t *testing.T) {
 		t.Fatalf("failed to export JSON: %v", err)
 	}
 
-	var result map[string]interface{}
+	var result map[string]any
 	if err := json.Unmarshal(data, &result); err != nil {
 		t.Fatalf("failed to parse JSON output: %v", err)
 	}
@@ -427,12 +427,12 @@ func TestExportMetricsJSON_WithFailedDetails(t *testing.T) {
 		t.Fatalf("failed to export JSON: %v", err)
 	}
 
-	var result map[string]interface{}
+	var result map[string]any
 	if err := json.Unmarshal(data, &result); err != nil {
 		t.Fatalf("failed to parse JSON output: %v", err)
 	}
 
-	details, ok := result["failed_details"].([]interface{})
+	details, ok := result["failed_details"].([]any)
 	if !ok {
 		t.Fatal("expected failed_details in JSON output")
 	}
@@ -496,7 +496,7 @@ func TestExportCombinedReportJSON(t *testing.T) {
 		t.Fatalf("failed to export combined report: %v", err)
 	}
 
-	var result map[string]interface{}
+	var result map[string]any
 	if err := json.Unmarshal(data, &result); err != nil {
 		t.Fatalf("failed to parse JSON: %v", err)
 	}

@@ -6,9 +6,6 @@ import (
 	"github.com/olgasafonova/productplan-mcp-server/internal/mcp"
 )
 
-// floatPtr returns a pointer to a float64 value.
-func floatPtr(v float64) *float64 { return &v }
-
 // boolPtr returns a pointer to a bool value.
 func boolPtr(v bool) *bool { return &v }
 

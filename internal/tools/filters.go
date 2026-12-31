@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"regexp"
 	"slices"
 	"sort"
@@ -116,9 +117,7 @@ func filterProperties(tool string, base map[string]mcp.Property) map[string]mcp.
 		props[fa.arg] = fa.property()
 	}
 	props["sort"] = spec.sortProperty()
-	for k, v := range base {
-		props[k] = v
-	}
+	maps.Copy(props, base)
 	return props
 }
 

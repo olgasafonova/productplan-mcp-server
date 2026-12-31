@@ -3,6 +3,7 @@ package tools
 import (
 	"context"
 	"encoding/json"
+	"maps"
 	"reflect"
 	"strconv"
 	"strings"
@@ -83,9 +84,7 @@ func firstError(checks ...func() error) error {
 // unconditionally, optional fields only when their value is non-empty.
 func buildPayload(always map[string]any, optional ...fieldCheck) map[string]any {
 	payload := make(map[string]any, len(always)+len(optional))
-	for k, v := range always {
-		payload[k] = v
-	}
+	maps.Copy(payload, always)
 	for _, f := range optional {
 		if f.value != "" {
 			payload[f.name] = f.value
