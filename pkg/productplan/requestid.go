@@ -14,13 +14,13 @@ type RequestID string
 // requestIDKey is the context key for request IDs.
 type requestIDKey struct{}
 
-var requestCounter uint64
+var requestCounter atomic.Uint64
 
 // NewRequestID generates a new unique request ID.
 // Format: timestamp(hex)-counter-random
 func NewRequestID() RequestID {
 	// Increment counter atomically
-	count := atomic.AddUint64(&requestCounter, 1)
+	count := requestCounter.Add(1)
 
 	// Generate 4 random bytes
 	randomBytes := make([]byte, 4)

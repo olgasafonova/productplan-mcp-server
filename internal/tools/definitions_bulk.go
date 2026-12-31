@@ -43,7 +43,7 @@ FAILS WHEN: items empty or over 100, a bar_id missing or repeated, a name not on
 				},
 				Required: []string{"items"},
 			},
-			Annotations: &mcp.ToolAnnotations{DestructiveHint: boolPtr(true), OpenWorldHint: boolPtr(true)},
+			Annotations: &mcp.ToolAnnotations{DestructiveHint: new(true), OpenWorldHint: new(true)},
 		},
 		{
 			Name: "bulk_create_bars",
@@ -68,7 +68,7 @@ FAILS WHEN: roadmap_id missing, items empty or over 100, an item without name or
 				},
 				Required: []string{"roadmap_id", "items"},
 			},
-			Annotations: &mcp.ToolAnnotations{DestructiveHint: boolPtr(false), OpenWorldHint: boolPtr(true)},
+			Annotations: &mcp.ToolAnnotations{DestructiveHint: new(false), OpenWorldHint: new(true)},
 		},
 		{
 			Name: "bulk_delete_bars",
@@ -90,7 +90,7 @@ FAILS WHEN: confirm is not true (and dry_run is not set), bar_ids empty, over 10
 				},
 				Required: []string{"bar_ids"},
 			},
-			Annotations: &mcp.ToolAnnotations{DestructiveHint: boolPtr(true), OpenWorldHint: boolPtr(true)},
+			Annotations: &mcp.ToolAnnotations{DestructiveHint: new(true), OpenWorldHint: new(true)},
 		},
 	}
 }

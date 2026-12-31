@@ -128,7 +128,7 @@ func executeConcurrent[T any](ctx context.Context, config BatchConfig, fns []fun
 		indexed[ir.index] = ir
 	}
 
-	for i := 0; i < len(fns); i++ {
+	for i := range fns {
 		ir := indexed[i]
 		if ir.err != nil {
 			result.Errors = append(result.Errors, BatchError{Index: i, Err: ir.err})

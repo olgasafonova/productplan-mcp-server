@@ -280,7 +280,7 @@ func EvaluateArguments(suite *ArgumentSuite, selector ToolSelector) (*EvalMetric
 
 // asFloat normalises the numeric types JSON comparisons produce (int from
 // fixtures, float64 from decoded JSON) to float64.
-func asFloat(v interface{}) (float64, bool) {
+func asFloat(v any) (float64, bool) {
 	switch n := v.(type) {
 	case int:
 		return float64(n), true
@@ -291,7 +291,7 @@ func asFloat(v interface{}) (float64, bool) {
 }
 
 // compareValues compares two values for equality, handling type differences.
-func compareValues(expected, actual interface{}) bool {
+func compareValues(expected, actual any) bool {
 	if expected == nil || actual == nil {
 		return expected == nil && actual == nil
 	}

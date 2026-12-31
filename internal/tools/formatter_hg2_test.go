@@ -13,7 +13,7 @@ import (
 func TestFormatList_CapsLongList(t *testing.T) {
 	var sb strings.Builder
 	sb.WriteByte('[')
-	for i := 0; i < 60; i++ {
+	for i := range 60 {
 		if i > 0 {
 			sb.WriteByte(',')
 		}

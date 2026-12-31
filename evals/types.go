@@ -49,17 +49,17 @@ type ArgumentSuite struct {
 
 // ArgumentTest represents a test case for argument extraction.
 type ArgumentTest struct {
-	ID           string                 `json:"id"`
-	Tool         string                 `json:"tool"`
-	Prompt       string                 `json:"prompt"`
-	ExpectedArgs map[string]interface{} `json:"expected_args"`
-	RequiredArgs []string               `json:"required_args"`
-	Category     string                 `json:"category"`
+	ID           string         `json:"id"`
+	Tool         string         `json:"tool"`
+	Prompt       string         `json:"prompt"`
+	ExpectedArgs map[string]any `json:"expected_args"`
+	RequiredArgs []string       `json:"required_args"`
+	Category     string         `json:"category"`
 }
 
 // ToolSelector is the interface that LLM-based selectors must implement.
 type ToolSelector interface {
-	SelectTool(prompt string) (toolName string, args map[string]interface{}, err error)
+	SelectTool(prompt string) (toolName string, args map[string]any, err error)
 }
 
 // EvalMetrics contains evaluation results and statistics.

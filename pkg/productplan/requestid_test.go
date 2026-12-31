@@ -11,7 +11,7 @@ import (
 func TestNewRequestID_FormatAndUniqueness(t *testing.T) {
 	seen := make(map[RequestID]bool)
 
-	for i := 0; i < 100; i++ {
+	for i := range 100 {
 		id := NewRequestID()
 
 		// timestamp(4) + counter(2) + random(4) bytes, hex-encoded

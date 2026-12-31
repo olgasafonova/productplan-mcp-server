@@ -310,9 +310,7 @@ func TestSDKServerHandlesConcurrentCalls(t *testing.T) {
 	var wg sync.WaitGroup
 	errs := make(chan error, calls)
 	for range calls {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			res, err := session.CallTool(context.Background(), &mcp.CallToolParams{Name: "counter"})
 			if err != nil {
 				errs <- err
@@ -321,7 +319,7 @@ func TestSDKServerHandlesConcurrentCalls(t *testing.T) {
 			if res.IsError {
 				errs <- fmt.Errorf("unexpected error result")
 			}
-		}()
+		})
 	}
 	wg.Wait()
 	close(errs)
